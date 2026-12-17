@@ -1,5 +1,5 @@
 {
-  "base_url": "",
+  "base_url": "http://182.92.22.147:5001",
   "token": "",
   "request_timeout": 10
 }

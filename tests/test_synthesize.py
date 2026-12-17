@@ -57,7 +57,7 @@ class SkillTests(unittest.TestCase):
         sys.path.insert(0, str(scripts))
         import lstts_core
         from lstts_core.voices import resolve_voice
-        self.assertEqual(lstts_core.__version__, '1.0.0')
+        self.assertEqual(lstts_core.__version__, '1.0.1')
         self.assertTrue(resolve_voice('付小春').is_file())
         sys.path.remove(str(scripts))
 

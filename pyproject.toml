@@ -20,7 +20,7 @@ where = ["scripts"]
 include = ["lstts_core*"]
 
 [tool.setuptools.package-data]
-lstts_core = ["voices/*.wav"]
+lstts_core = ["voices/*.wav", "references/*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "lstts_core.__version__"}

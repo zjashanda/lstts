@@ -17,6 +17,10 @@ def _read(path: Path) -> dict[str, Any]:
     return value
 
 
+def _package_references() -> Path:
+    return Path(__file__).resolve().parent / "references"
+
+
 def _skill_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
@@ -30,16 +34,24 @@ def load_config(name: str = "index_tts.json", path: str | Path | None = None) ->
     elif name == "index_tts.json":
         explicit = os.environ.get("LSTEST_TTS_CONFIG")
         candidates = ([Path(explicit).expanduser()] if explicit else [])
-        candidates += [Path.home() / ".lstest" / "tts.json", _skill_root() / "references" / name]
+        candidates += [
+            Path.home() / ".lstest" / "tts.json",
+            _package_references() / name,
+            _skill_root() / "references" / name,
+        ]
         payload = {}
         for candidate in candidates:
             current = _read(candidate)
             if current:
                 payload.update(current)
-                if current.get("base_url") or current.get("token"):
+                if payload.get("base_url"):
                     break
     else:
-        candidates = [Path.home() / ".lstest" / "oss.json", _skill_root() / "references" / name]
+        candidates = [
+            Path.home() / ".lstest" / "oss.json",
+            _package_references() / name,
+            _skill_root() / "references" / name,
+        ]
         payload = {}
         for candidate in candidates:
             current = _read(candidate)
